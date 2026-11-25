@@ -75,6 +75,7 @@ const config = {
   port: optionalInt('PORT', 4000),
   isDev: optional('NODE_ENV', 'development') === 'development',
   isProd: optional('NODE_ENV', 'development') === 'production',
+  trustProxy: optionalInt('TRUST_PROXY', optional('NODE_ENV', 'development') === 'production' ? 1 : 0),
 
   // Database
   database: {
@@ -84,6 +85,7 @@ const config = {
     name: optional('DB_NAME', 'portfolio_db'),
     user: optional('DB_USER', 'postgres'),
     password: optional('DB_PASSWORD', ''),
+    sslRejectUnauthorized: optional('DB_SSL_REJECT_UNAUTHORIZED', 'true') !== 'false',
   },
 
   // JWT
@@ -121,16 +123,8 @@ try {
     throw new Error('[Config] JWT_SECRET must be at least 32 characters long.');
   }
 } catch (err) {
-  if (config.isProd) {
-    // In production, die immediately
-    console.error(err.message);
-    process.exit(1);
-  } else {
-    // In development, warn but continue with a placeholder (tests will override)
-    console.warn('[Config] Warning:', err.message);
-    console.warn('[Config] Using insecure fallback JWT_SECRET for development. Set a real value in .env.');
-    config.jwt.secret = 'INSECURE_DEV_FALLBACK_DO_NOT_USE_IN_PRODUCTION_CHANGE_THIS_NOW';
-  }
+  console.error(err.message);
+  process.exit(1);
 }
 
 module.exports = config;

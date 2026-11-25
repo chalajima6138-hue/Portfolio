@@ -4,7 +4,7 @@ import { insaTrainingData } from '../data/portfolioData';
 
 export default function ProfessionalTraining() {
   return (
-    <section id="training" className="section professional-training" aria-labelledby="training-title">
+    <section id="training" className="section professional-training reveal" aria-labelledby="training-title">
       <div className="container">
         <div className="section-header">
           <div className="section-tag">

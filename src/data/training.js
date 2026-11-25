@@ -1,8 +1,8 @@
 export const insaTrainingData = {
   organization: 'INSA',
-  title: 'Cybersecurity Summer Camp Trainee',
+  title: 'INSA 2026 Summer Camp Graduate – Cybersecurity',
   year: '2026',
-  description: 'Cybersecurity trainee at the INSA 2026 Summer Camp.'
+  description: 'Graduated from the INSA 2026 Summer Camp in Cybersecurity, completing a specialized cybersecurity training experience.'
 };
 
 export const educationData = {

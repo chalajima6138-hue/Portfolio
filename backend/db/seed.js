@@ -54,15 +54,20 @@ if (ADMIN_PASSWORD.length < 12) {
   process.exit(1);
 }
 
+const ssl = process.env.NODE_ENV === 'production'
+  ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' }
+  : false;
+
 const pool = new Pool(
   process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL }
+    ? { connectionString: process.env.DATABASE_URL, ssl }
     : {
         host: process.env.DB_HOST || 'localhost',
         port: parseInt(process.env.DB_PORT, 10) || 5432,
         database: process.env.DB_NAME || 'portfolio_db',
         user: process.env.DB_USER || 'postgres',
         password: process.env.DB_PASSWORD || '',
+        ssl,
       }
 );
 

@@ -33,6 +33,11 @@ const adminRouter = require('./routes/admin');
 
 const app = express();
 
+// Trust reverse proxy headers (X-Forwarded-For) in production for accurate rate limiting
+if (config.trustProxy) {
+  app.set('trust proxy', config.trustProxy);
+}
+
 // ============================================================
 // 1. SECURITY HEADERS — Helmet
 // ============================================================
@@ -76,7 +81,9 @@ app.use(
       if (corsOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS: Origin '${origin}' is not allowed.`));
+      const corsError = new Error(`CORS: Origin '${origin}' is not allowed.`);
+      corsError.status = 403;
+      return callback(corsError);
     },
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
@@ -121,7 +128,10 @@ app.use('/api', generalLimiter);
 app.use('/api/health', healthRouter);
 app.use('/api/contact', contactRouter);
 app.use('/api/portfolio', portfolioRouter);
-app.use('/api/admin', adminRouter);
+app.use('/api/admin', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+}, adminRouter);
 
 // 404 handler — catch requests to undefined routes
 app.use((req, res) => {

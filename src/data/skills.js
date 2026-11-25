@@ -1,37 +1,30 @@
 export const skillCategories = [
   {
-    id: 'languages',
-    title: 'Programming Languages',
-    iconName: 'Code2',
-    description: 'Languages used across software and systems work.',
-    skills: ['C', 'C++', 'Java', 'Python', 'JavaScript']
-  },
-  {
-    id: 'web',
-    title: 'Web Technologies',
+    id: 'frontend',
+    title: 'Frontend Development',
     iconName: 'Globe2',
-    description: 'Core technologies for building web interfaces.',
-    skills: ['HTML', 'CSS']
+    description: 'Building responsive interfaces and connecting them to application APIs.',
+    skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'Responsive Web Design', 'REST API Integration']
   },
   {
-    id: 'frameworks',
-    title: 'Frameworks & Runtime',
+    id: 'backend',
+    title: 'Backend Development',
     iconName: 'Layers',
-    description: 'Tools used in the portfolio and API security project.',
-    skills: ['React', 'Node.js', 'Express.js']
+    description: 'Working across server logic, REST services, and application data.',
+    skills: ['Node.js', 'Express.js', 'REST API Development', 'PostgreSQL', 'Authentication & Authorization', 'API Security']
   },
   {
     id: 'database',
-    title: 'Database',
+    title: 'Database & API Security',
     iconName: 'Database',
-    description: 'Relational data and query technologies.',
-    skills: ['SQL', 'PostgreSQL']
+    description: 'Relational data management and defensive API practices demonstrated through projects.',
+    skills: ['PostgreSQL', 'API Security', 'Authentication & Authorization', 'Rate Limiting', 'Security Headers']
   },
   {
-    id: 'security',
-    title: 'Cybersecurity Practice',
-    iconName: 'ShieldCheck',
-    description: 'Applied in the SecureAPI Guard and MiniIDS projects.',
-    skills: ['API security', 'Rate limiting', 'Security headers', 'Authentication log analysis']
+    id: 'tools',
+    title: 'Development Tools',
+    iconName: 'Wrench',
+    description: 'Supporting tools used for development, testing, and version control.',
+    skills: ['Git', 'GitHub', 'Postman', 'VS Code']
   }
 ];

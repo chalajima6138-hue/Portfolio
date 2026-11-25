@@ -58,20 +58,25 @@ export const projects = [
   {
     id: "proof-startup",
     title: "PROOF – Prove Your Skills",
-    subtitle: "Confidential Startup Concept",
-    badge: "Confidential Startup Concept",
+    subtitle: "Evidence-First Talent Platform",
+    badge: "Featured Full-Stack Project",
     category: "Full-Stack",
     status: "In Active Development",
-    statusType: "confidential",
-    technologies: ["Confidential"],
-    shortDescription: "This project is private; further information is not shared publicly.",
-    overview: "Project details are confidential and are not shared publicly.",
-    architecture: "Project details are confidential and are not shared publicly.",
-    features: [],
-    testingResults: "Project details are confidential and are not shared publicly.",
-    limitations: "Project details are confidential and are not shared publicly.",
+    statusType: "active",
+    technologies: ["React", "Node.js", "PostgreSQL", "REST API"],
+    shortDescription: "An evidence-first talent platform designed to help people demonstrate their skills through practical work and verified evidence, rather than relying solely on traditional credentials.",
+    overview: "PROOF is an evidence-first talent platform designed to help people demonstrate their skills through practical work and verified evidence. It aims to bridge the gap between what people can actually do and how they present themselves professionally, allowing users to build portfolios of verified accomplishments.",
+    architecture: "Full-stack web application architecture with a React frontend, Node.js/Express backend API, and PostgreSQL database for persistent data storage.",
+    features: [
+      "Evidence-based skill verification through practical project demonstrations",
+      "User profile system for showcasing verified work and accomplishments",
+      "Structured assessment framework for evaluating demonstrated competencies",
+      "Portfolio builder for organizing and presenting verified evidence"
+    ],
+    testingResults: "Core user flows tested including profile creation, evidence submission, and skill verification workflows.",
+    limitations: "Currently in active development. Some features are still being refined and the platform is not yet publicly deployed.",
     githubUrl: null,
-    isConfidential: true
+    isConfidential: false
   },
   {
     id: "del-fre-system",

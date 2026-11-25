@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { Code2, Database, Globe2, Layers, Search, ShieldCheck } from 'lucide-react';
+import { Code2, Database, Globe2, Layers, Search, ShieldCheck, Wrench } from 'lucide-react';
 import { skillCategories } from '../data/portfolioData';
 
 const categoryIcons = {
   languages: Code2,
-  web: Globe2,
-  frameworks: Layers,
+  frontend: Globe2,
+  backend: Layers,
   database: Database,
-  security: ShieldCheck
+  security: ShieldCheck,
+  tools: Wrench
 };
 
 export default function Skills() {
@@ -26,83 +27,93 @@ export default function Skills() {
     .filter((category) => category.visibleSkills.length > 0);
 
   return (
-    <section id="skills" className="section skills-section" aria-labelledby="skills-title">
+    <section id="exploring" className="section skills-section reveal" aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-header">
-          <div className="section-tag">
-            <Code2 size={14} aria-hidden="true" />
-            <span>Technical Focus</span>
+        <div className="editorial-grid">
+          <div className="editorial-label">
+            <span className="editorial-kicker">Development Stack</span>
+            <h2 className="editorial-heading" id="skills-title">Skills</h2>
+            <p className="editorial-sub">
+              Practical, project-supported skills across responsive interfaces, backend services, and application security.
+            </p>
           </div>
-          <h2 className="section-title" id="skills-title">Skills &amp; Technologies</h2>
-          <p className="section-subtitle">
-            A focused snapshot of the languages, tools, and security areas represented in my work.
-          </p>
+          <div>
+            <ul className="exploring-highlights" aria-label="Current technical interests">
+              {[
+                'Cybersecurity and secure application development',
+                'Full-stack web development',
+                'API security and backend engineering',
+                'Software engineering and problem-solving',
+                'Data analysis'
+              ].map((item) => (
+                <li className="exploring-highlight" key={item}>
+                  <span className="exploring-highlight__bullet" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="skills-controls">
+              <div className="skills-filters" role="group" aria-label="Filter skill categories">
+                <button
+                  type="button"
+                  className={`skills-filter${activeCategory === 'all' ? ' is-active' : ''}`}
+                  aria-pressed={activeCategory === 'all'}
+                  onClick={() => setActiveCategory('all')}
+                >
+                  All
+                </button>
+                {skillCategories.map((category) => (
+                  <button
+                    type="button"
+                    className={`skills-filter${activeCategory === category.id ? ' is-active' : ''}`}
+                    aria-pressed={activeCategory === category.id}
+                    key={category.id}
+                    onClick={() => setActiveCategory(category.id)}
+                  >
+                    {category.title}
+                  </button>
+                ))}
+              </div>
+
+              <label className="skills-search">
+                <Search size={16} aria-hidden="true" />
+                <span className="sr-only">Search skills</span>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search technologies"
+                />
+              </label>
+            </div>
+
+            {visibleCategories.length > 0 ? (
+              <div className="skills-rows" aria-live="polite">
+                {visibleCategories.map((category) => {
+                  const Icon = categoryIcons[category.id] || Code2;
+                  return (
+                    <article className="skill-row" key={category.id}>
+                      <h3 className="skill-row__title">
+                        <Icon size={16} aria-hidden="true" />
+                        {category.title}
+                      </h3>
+                      <ul className="skill-row__tags" aria-label={category.title}>
+                        {category.visibleSkills.map((skill) => (
+                          <li className="tech-pill" key={skill}>{skill}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="skills-empty" role="status">
+                No skills match “{searchQuery}”. Try another search.
+              </p>
+            )}
+          </div>
         </div>
-
-        <div className="skills-controls">
-          <div className="skills-filters" role="group" aria-label="Filter skill categories">
-            <button
-              type="button"
-              className={`skills-filter${activeCategory === 'all' ? ' is-active' : ''}`}
-              aria-pressed={activeCategory === 'all'}
-              onClick={() => setActiveCategory('all')}
-            >
-              All
-            </button>
-            {skillCategories.map((category) => (
-              <button
-                type="button"
-                className={`skills-filter${activeCategory === category.id ? ' is-active' : ''}`}
-                aria-pressed={activeCategory === category.id}
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-              >
-                {category.title}
-              </button>
-            ))}
-          </div>
-
-          <label className="skills-search">
-            <Search size={16} aria-hidden="true" />
-            <span className="sr-only">Search skills</span>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search technologies"
-            />
-          </label>
-        </div>
-
-        {visibleCategories.length > 0 ? (
-          <div className="skills-grid" aria-live="polite">
-            {visibleCategories.map((category) => {
-              const Icon = categoryIcons[category.id] || Code2;
-              return (
-                <article className="skill-category" key={category.id}>
-                  <div className="skill-category__header">
-                    <span className="skill-category__icon" aria-hidden="true">
-                      <Icon size={18} />
-                    </span>
-                    <div>
-                      <h3>{category.title}</h3>
-                      <p>{category.description}</p>
-                    </div>
-                  </div>
-                  <ul className="skill-tags" aria-label={category.title}>
-                    {category.visibleSkills.map((skill) => (
-                      <li className="skill-tag" key={skill}>{skill}</li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="skills-empty" role="status">
-            No skills match “{searchQuery}”. Try another search.
-          </p>
-        )}
       </div>
     </section>
   );

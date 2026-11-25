@@ -1,13 +1,13 @@
 # Professional Personal Portfolio | Computer Science Student
 
-A modern, responsive, and production-quality personal portfolio website for a third-year Computer Science student at Jimma University, Ethiopia. Built with **React**, **Vite**, **Lucide Icons**, and clean modern CSS with an electric blue & dark navy cyber aesthetic.
+A modern, responsive personal portfolio for a third-year Computer Science student at Jimma University, Ethiopia. Built with **React**, **Vite**, **Lucide Icons**, and a monochrome editorial design system.
 
 ---
 
 ## 🌟 Highlights & Features
 
 - **Professional Identity**: Presented honestly as a 3rd-year CS student, cybersecurity enthusiast, full-stack developer, and aspiring data analyst.
-- **Defensive Cyber Aesthetic**: Deep navy and charcoal backgrounds (`#070b14`), electric blue (`#00f0ff`) and cyan accents, subtle glassmorphism, and a lightweight interactive cyber particle canvas.
+- **Editorial Minimalism**: White, black, charcoal, and grey surfaces with typography-led section rhythm.
 - **Honest Proficiency Standards**: No invented percentages or inflated claims. Skills are transparently labeled as *Learning*, *Beginner*, *Practicing*, or *Project Experience*.
 - **Deep-Dive Project Architecture**: Modal breakdown for projects (such as **SecureAPI Guard** and **MiniIDS**), showcasing system architectures, test results, and engineering limitations.
 - **Confidentiality Respect**: The private startup project (**PROOF – Prove Your Skills**) is protected without exposing proprietary code or architecture.

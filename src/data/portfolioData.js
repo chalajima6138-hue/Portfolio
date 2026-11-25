@@ -31,13 +31,14 @@ export const personalInfo = {
     linkedin: profile.contact.linkedinUrl,
     email: profile.contact.email,
     phonePrimary: profile.contact.phonePrimary,
-    phoneSecondary: profile.contact.phoneSecondary,
     telegram: profile.contact.telegramUrl,
     telegramHandle: profile.contact.telegramHandle
   },
   profileImage: profile.profileImage,
   cvUrl: profile.cvUrl,
-  stats: profile.stats
+  portfolioPdfUrl: profile.portfolioPdfUrl,
+  stats: profile.stats,
+  achievements: profile.achievements
 };
 
 // Re-export all modular data structures

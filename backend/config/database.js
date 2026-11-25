@@ -16,11 +16,14 @@ const { Pool } = require('pg');
 const config = require('./env');
 
 // Build connection config
+const sslConfig = config.isProd
+  ? { rejectUnauthorized: config.database.sslRejectUnauthorized }
+  : false;
+
 const poolConfig = config.database.url
   ? {
       connectionString: config.database.url,
-      // SSL required for production hosting (Render, Railway, Heroku, etc.)
-      ssl: config.isProd ? { rejectUnauthorized: false } : false,
+      ssl: sslConfig,
     }
   : {
       host: config.database.host,
@@ -28,7 +31,7 @@ const poolConfig = config.database.url
       database: config.database.name,
       user: config.database.user,
       password: config.database.password,
-      ssl: config.isProd ? { rejectUnauthorized: false } : false,
+      ssl: sslConfig,
     };
 
 // Pool settings

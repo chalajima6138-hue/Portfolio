@@ -27,12 +27,19 @@ async function login(req, res, next) {
   }
 }
 
+const ALLOWED_STATUSES = ['unread', 'read', 'archived'];
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 // GET /api/admin/messages
 async function listMessages(req, res, next) {
   try {
     const page = Math.max(1, parseInt(req.query.page, 10) || 1);
     const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20));
     const status = req.query.status || null;
+
+    if (status && !ALLOWED_STATUSES.includes(status)) {
+      throw createError(400, `Invalid status filter. Allowed values: ${ALLOWED_STATUSES.join(', ')}.`);
+    }
 
     const result = await contactService.listMessages({ page, limit, status });
     return res.status(200).json({
@@ -51,9 +58,12 @@ async function updateMessage(req, res, next) {
     const { id } = req.params;
     const { status } = req.body;
 
-    const allowed = ['unread', 'read', 'archived'];
-    if (!status || !allowed.includes(status)) {
-      throw createError(400, `Invalid status. Allowed values: ${allowed.join(', ')}.`);
+    if (!UUID_REGEX.test(id)) {
+      throw createError(400, 'Invalid message ID format.');
+    }
+
+    if (!status || !ALLOWED_STATUSES.includes(status)) {
+      throw createError(400, `Invalid status. Allowed values: ${ALLOWED_STATUSES.join(', ')}.`);
     }
 
     const updated = await contactService.updateMessageStatus(id, status);
@@ -74,6 +84,11 @@ async function updateMessage(req, res, next) {
 async function deleteMessage(req, res, next) {
   try {
     const { id } = req.params;
+
+    if (!UUID_REGEX.test(id)) {
+      throw createError(400, 'Invalid message ID format.');
+    }
+
     const deleted = await contactService.deleteMessage(id);
     if (!deleted) throw createError(404, 'Message not found.');
 
