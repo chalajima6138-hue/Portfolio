@@ -464,7 +464,7 @@ button:disabled {
 }
 
 /* ==========================================================================
-   HERO — EDITORIAL INTRODUCTION & HALFTONE PORTRAIT
+   HERO — EDITORIAL INTRODUCTION & CIRCULAR PORTRAIT
    ========================================================================== */
 
 .hero-section {
@@ -475,8 +475,8 @@ button:disabled {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(2rem, 5vw, 4.25rem);
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 310px);
+  gap: clamp(2rem, 4vw, 3rem);
   align-items: center;
 }
 
@@ -510,11 +510,11 @@ button:disabled {
 }
 
 .hero-identity {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  font-weight: 400;
   color: var(--text-muted);
-  line-height: 1.55;
-  margin-bottom: 1.25rem;
+  line-height: 1.5;
+  margin-bottom: 1.35rem;
 }
 
 .hero-headline {
@@ -621,52 +621,46 @@ button:disabled {
   color: var(--text-primary);
 }
 
-/* Artistic Monochrome Halftone Portrait */
+/* Circular portrait with a continuous silver and steel-blue frame */
 .hero-portrait-wrap {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  width: auto;
 }
 
 .portrait-frame {
   position: relative;
+  width: clamp(230px, 25vw, 280px);
+  height: clamp(230px, 25vw, 280px);
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9dfe2 0%, #91a6b3 32%, #42545d 68%, #cbd2d6 100%);
+  box-shadow: 0 5px 16px rgba(42, 60, 68, 0.08);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.portrait-frame__inner {
   width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
+  height: 100%;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
   background: var(--bg-secondary);
 }
 
-.portrait-frame img {
+.portrait-frame__inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
-  filter: grayscale(100%) contrast(1.14) brightness(1.02);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  border-radius: 50%;
 }
 
-.portrait-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(17, 17, 17, 0.16) 0.75px, transparent 0.75px);
-  background-size: 4px 4px;
-  mix-blend-mode: multiply;
-  opacity: 0.55;
-  transition: opacity 0.35s ease;
-}
-
-.portrait-frame:hover img {
-  transform: scale(1.03);
-  filter: grayscale(100%) contrast(1.06) brightness(1.03);
-}
-
-.portrait-frame:hover::after {
-  opacity: 0.25;
+.portrait-frame:hover {
+  box-shadow: 0 8px 22px rgba(42, 60, 68, 0.14);
+  transform: translateY(-2px);
 }
 
 .portrait-fallback {
@@ -681,16 +675,6 @@ button:disabled {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.5rem;
-}
-
-.portrait-caption {
-  width: 100%;
-  max-width: 320px;
-  margin-top: 0.7rem;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -1648,12 +1632,12 @@ button:disabled {
   }
 
   .hero-portrait-wrap {
-    align-items: flex-start;
+    align-items: center;
   }
 
-  .portrait-frame,
-  .portrait-caption {
-    max-width: 260px;
+  .portrait-frame {
+    width: 180px;
+    height: 180px;
   }
 }
 
@@ -1682,6 +1666,15 @@ button:disabled {
   :root {
     --header-height: 60px;
     --section-space: 2.5rem;
+  }
+
+  .hero-portrait-wrap {
+    order: -1;
+  }
+
+  .portrait-frame {
+    width: 150px;
+    height: 150px;
   }
 
   .timeline-row {

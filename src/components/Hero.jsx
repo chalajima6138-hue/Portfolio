@@ -28,7 +28,7 @@ export default function Hero() {
             <h1 className="hero-name">{personalInfo.name}</h1>
 
             <p className="hero-identity">
-              Full-Stack Developer | Cybersecurity Enthusiast | Computer Science Student
+              {personalInfo.role}
             </p>
 
             <h2 className="hero-headline">
@@ -97,25 +97,23 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Artistic Monochrome Halftone Portrait */}
+          {/* Right Column: Circular Portrait */}
           <div className="hero-portrait-wrap hero-animate-delay">
             <div className="portrait-frame">
-              {!imageError ? (
-                <img
-                  src={personalInfo.profileImage.src}
-                  alt={personalInfo.profileImage.alt}
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <div className="portrait-fallback">
-                  <ShieldCheck size={40} />
-                  <span>{personalInfo.preferredName ? personalInfo.preferredName.slice(0, 2).toUpperCase() : 'CJ'}</span>
-                </div>
-              )}
-            </div>
-            <div className="portrait-caption">
-              <span>Chala Jima</span>
-              <span>Third-Year CS</span>
+              <div className="portrait-frame__inner">
+                {!imageError ? (
+                  <img
+                    src={personalInfo.profileImage.src}
+                    alt={personalInfo.profileImage.alt}
+                    onError={() => setImageError(true)}
+                  />
+                ) : (
+                  <div className="portrait-fallback">
+                    <ShieldCheck size={40} />
+                    <span>{personalInfo.preferredName ? personalInfo.preferredName.slice(0, 2).toUpperCase() : 'CJ'}</span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
